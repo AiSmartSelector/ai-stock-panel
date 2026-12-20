@@ -28,7 +28,7 @@ Expand-Archive -Path dist\market-panel.zip -DestinationPath ..\ai-stock-panel-pu
 Set-Location ..\ai-stock-panel-public
 
 git init -b main
-git add -- .env.example .gitignore README.md GITHUB_UPLOAD.md app.py requirements.txt jobs providers licensed static templates strategies tests
+git add -- .env.example .gitignore README.md GITHUB_UPLOAD.md app.py requirements.txt jobs providers licensed static templates strategies tests .github
 git status
 git commit -m "docs: prepare initial public release"
 git remote add origin https://github.com/你的用户名/ai-stock-panel.git
