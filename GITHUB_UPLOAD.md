@@ -61,7 +61,7 @@ git commit -m "feat: describe the change"
 git push origin main
 ```
 
-首次发布也可以直接运行开发目录中的 `python jobs/publish_github.py`。脚本默认只生成并检查 `dist/github-public`，加上 `--push https://github.com/你的用户名/ai-stock-panel.git` 才会推送。它会拒绝有未提交改动的发布目录，也不会强制覆盖远端历史。
+首次发布也可以在原开发目录直接运行 `python jobs/publish_github.py`。这个维护脚本不属于公开发布包，公开仓库使用前面的常规 Git 命令。脚本默认只生成并检查 `dist/github-public`，加上 `--push https://github.com/你的用户名/ai-stock-panel.git` 才会推送。它会拒绝有未提交改动的发布目录，也不会强制覆盖远端历史。
 
 如果你直接在 GitHub 网页编辑过 README 或其他文件，应先执行 `git pull --ff-only`，确认变更后再合并。不要使用 `git push --force` 覆盖远程历史。
 
