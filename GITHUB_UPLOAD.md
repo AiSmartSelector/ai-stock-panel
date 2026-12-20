@@ -28,7 +28,9 @@ Expand-Archive -Path dist\market-panel.zip -DestinationPath ..\ai-stock-panel-pu
 Set-Location ..\ai-stock-panel-public
 
 git init -b main
-git add -- .env.example .gitignore README.md GITHUB_UPLOAD.md app.py requirements.txt jobs providers licensed static templates strategies tests .github
+git config user.name "你的 GitHub 昵称"
+git config user.email "你的 GitHub 邮箱"
+git add -- .env.example .gitignore README.md GITHUB_UPLOAD.md LICENSE app.py requirements.txt jobs providers licensed static templates strategies tests .github
 git status
 git commit -m "docs: prepare initial public release"
 git remote add origin https://github.com/你的用户名/ai-stock-panel.git
@@ -55,7 +57,7 @@ Set-Location ..\ai-stock-panel-public
 git pull --ff-only
 robocopy _release . /E /XD .git _release
 Remove-Item -Recurse -Force _release
-git add -- .env.example .gitignore README.md GITHUB_UPLOAD.md app.py requirements.txt jobs providers licensed static templates strategies tests .github
+git add -- .env.example .gitignore README.md GITHUB_UPLOAD.md LICENSE app.py requirements.txt jobs providers licensed static templates strategies tests .github
 git diff --cached --check
 git commit -m "feat: describe the change"
 git push origin main
@@ -76,7 +78,7 @@ git push origin main
 
 ## 许可证和第三方内容
 
-当前仓库没有自动替你选择许可证。公开前请确认指标运行包、图片、策略文本和第三方依赖分别具备可发布授权。你可以只给自有代码添加 MIT 许可证，并在 README 中保留第三方组件的原始许可说明。没有明确授权的文件不要上传。
+公开前请确认指标运行包、图片、策略文本和第三方依赖分别具备可发布授权。仓库中的自有工作台和基础策略源码使用 MIT License，`licensed/` 下的加密指标运行包不随该许可证授权。没有明确授权的文件不要上传。
 
 ## 公开仓库的功能边界
 

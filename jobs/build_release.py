@@ -4,7 +4,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = {
-    "": ".env.example .gitignore README.md GITHUB_UPLOAD.md app.py requirements.txt",
+    "": ".env.example .gitignore README.md GITHUB_UPLOAD.md LICENSE app.py requirements.txt",
     ".github/workflows": "tests.yml",
     "jobs": "__init__.py daily_scan.py build_release.py",
     "providers": "__init__.py ai.py chart_data.py indicator_worker.py credential_vault.py indicator_client.py public_data.py feeds.py opening.py quant.py screen_data.py seat_labels.py",
