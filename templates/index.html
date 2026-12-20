@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A股量化工作台</title>
+  <link rel="stylesheet" href="{{ panel_asset('app.css') }}">
+</head>
+<body data-theme="{{ account.theme or 'royal' }}" data-density="{{ account.density or 'comfortable' }}"
+      data-account-id="{{ account.id or '' }}" data-username="{{ account.username or '' }}">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">龙</div>
+        <div><strong>A股量化</strong><span>个人研究工作台</span></div>
+      </div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list" id="navList">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span><span>工作台</span></button>
+        <button class="nav-item" data-view="market"><span class="nav-icon">◫</span><span>市场总览</span></button>
+        <button class="nav-item" data-view="strategies"><span class="nav-icon">⌁</span><span>量化策略</span></button>
+        <button class="nav-item" data-view="premarket"><span class="nav-icon">☼</span><span>每日早盘</span></button>
+        <button class="nav-item" data-view="review"><span class="nav-icon">▣</span><span>每日复盘</span></button>
+        <button class="nav-item" data-view="news"><span class="nav-icon">◉</span><span>新闻资讯</span></button>
+        <button class="nav-item" data-view="research"><span class="nav-icon">▤</span><span>公开研报</span></button>
+        <button class="nav-item" data-view="lhb"><span class="nav-icon">▰</span><span>龙虎榜</span></button>
+        <button class="nav-item" data-view="watchlist"><span class="nav-icon">☆</span><span>我的自选</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span><span>用户中心与设置</span></button>
+        <div class="data-status"><span class="status-dot"></span><div><strong>本地指标计算</strong><small>本地公开数据模式</small></div></div>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu">☰</button>
+        <div class="breadcrumb"><span>A股量化</span><b>/</b><strong id="pageLabel">工作台</strong></div>
+        <div class="top-actions">
+          <span class="market-pill"><i></i> 公开行情 · 研究版</span>
+          <time class="top-time" id="topTime" title="北京时间"></time>
+          <button class="icon-button" id="themeQuick" title="主题设置">◐</button>
+          <div class="user-chip"><button type="button" class="btn" data-account-login{% if account %} hidden{% endif %}>登录 / 注册</button>
+            <button type="button" id="accountCenter" aria-label="打开用户中心" title="用户中心与设置"{% if not account %} hidden{% endif %}>
+              <span class="avatar" aria-hidden="true">{{ account.nickname[:4] if account else '' }}</span>
+              <span id="accountName">{{ account.nickname or '' }}</span>
+            </button>
+            <button type="button" class="btn" id="accountLogout"{% if not account %} hidden{% endif %}>退出</button></div>
+        </div>
+      </header>
+
+      <main class="content" id="content"><div class="loading" role="status"><span class="spinner" aria-hidden="true"></span>正在加载工作台</div></main>
+  <footer class="footer">A股量化工作台 · 公开数据与本地策略研究 <span>数据仅供研究参考，不构成投资建议</span></footer>
+    </div>
+  </div>
+  <dialog class="seat-dialog account-dialog" id="accountDialog" aria-labelledby="accountTitle">
+    <header class="panel-head"><h2 id="accountTitle">登录 / 注册</h2>
+      <form method="dialog"><button class="btn">关闭</button></form></header>
+    <form class="account-form" id="accountForm">
+      <div class="login-hint">首次使用会自动创建账号。已有账号请使用原密码登录。</div>
+      <label>用户名<input name="username" placeholder="3–32 个字母、汉字、数字、下划线或连字符" required minlength="3" maxlength="32" autocomplete="username" autofocus></label>
+      <label>密码<input name="password" type="password" placeholder="8–128 个字符" required minlength="8" maxlength="128" autocomplete="current-password"></label>
+      <p class="account-error" role="status" hidden></p>
+      <button class="btn primary" type="submit">登录 / 注册</button>
+    </form>
+  </dialog>
+  <dialog class="seat-dialog account-dialog" id="newtokenDialog" aria-labelledby="newtokenTitle">
+    <header class="panel-head"><div><h2 id="newtokenTitle">配置 NewToken</h2><p>验证通过且余额大于 0 可生成早盘、复盘和日 K 指标。</p></div>
+      <form method="dialog"><button class="btn">稍后</button></form></header>
+    <form class="account-form" id="newtokenForm">
+      <div class="newtoken-guide">在 <a href="https://newtoken.aiymt.com/keys" target="_blank" rel="noopener noreferrer">密钥管理</a> 中开启「允许查询用户额度」。余额不足时请先<a href="https://newtoken.aiymt.com/wallet" target="_blank" rel="noopener noreferrer">充值</a>。验证会发送一条测试消息，可能消耗少量额度。</div>
+      <label>API Key<input name="api_key" type="password" maxlength="1024" autocomplete="off" autofocus></label>
+      <label>文本模型<select name="model" required></select></label>
+      <p role="status"></p>
+      <div class="head-actions">
+        <button class="btn primary" type="submit" disabled>验证并保存</button>
+        <button class="btn" type="button" data-reload-models>重试加载模型</button>
+        <button class="btn ghost" type="button" data-remove-key hidden>移除已保存密钥</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="seat-dialog content-dialog" id="contentDialog" aria-labelledby="contentTitle">
+    <header class="panel-head">
+      <div><h2 id="contentTitle">详情</h2><p data-content-meta></p></div>
+      <form method="dialog"><button class="btn">关闭</button></form>
+    </header>
+    <div class="content-dialog-body">
+      <div class="content-article" data-content-body><div class="loading" role="status"><span class="spinner" aria-hidden="true"></span>正在读取详情</div></div>
+      <div class="content-ai-actions"><button type="button" class="btn primary" data-content-ai>AI 解读</button><span class="content-ai-status" data-content-ai-status></span></div>
+      <div class="ai-result" data-content-ai-result hidden></div>
+    </div>
+  </dialog>
+  <dialog class="seat-dialog" id="lhbSeats" aria-labelledby="lhbSeatsTitle">
+    <header class="panel-head">
+      <div>
+        <h2 id="lhbSeatsTitle">龙虎榜席位明细</h2>
+        <p data-seat-context></p>
+      </div>
+      <form method="dialog"><button class="btn" autofocus>关闭</button></form>
+    </header>
+    <div class="seat-dialog-body" data-seat-body></div>
+  </dialog>
+  <div class="toast" id="toast"></div>
+  <script src="{{ panel_asset('stock-terminal.js') }}"></script>
+  <script src="{{ panel_asset('app.js') }}"></script>
+</body>
+</html>
