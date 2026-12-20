@@ -5,7 +5,7 @@ const StockTerminal = (() => {
   const loadingLabel = text => `<span class="spinner" aria-hidden="true"></span>${esc(text)}`;
   const models = {
     purple: ['紫一共振', '紫二基因', '红三资金', '主力启动', '六脉神剑'],
-    decision: ['擒龙趋势线', '机构活跃度', '主力趋势追踪', '暗线资金', '机构活跃雷达'],
+    decision: ['擒龙趋势线', '机构活跃度', '主力趋势追踪', '暗盘主力资金', '机构活跃雷达'],
     cloudTrend: ['趋势度', '攻击线与控盘线', '主力三买'],
   };
   const periods = {day: '日K', week: '周K', month: '月K', minute: '分时'};
@@ -38,7 +38,7 @@ const StockTerminal = (() => {
         </div>
       </div>
       <div class="terminal-models" aria-label="指标模型" style="display:none">
-        ${button('data-model', 'purple', '量化擒龙')}${button('data-model', 'decision', '决策先锋')}
+        ${button('data-model', 'purple', '量化擒龙')}${button('data-model', 'decision', '决策擒龙')}
         ${button('data-model', 'cloudTrend', '趋势模型')}
       </div>
       <div class="quant-lock-panel" data-indicator-status style="display:none">

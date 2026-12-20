@@ -25,7 +25,7 @@ def report_text(identifier):
         response.raise_for_status()
         article = BeautifulSoup(response.content, "html.parser").select_one(".ctx-content")
         if article and article.get_text(strip=True):
-            return article.get_text(" ", strip=True)[:12000]
+            return article.get_text("\n", strip=True)[:12000]
     except requests.RequestException:
         pass
     raise AnalysisError("未能获取公开研报正文，本次未调用 AI", 502)

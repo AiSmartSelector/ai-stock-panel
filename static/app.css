@@ -163,8 +163,12 @@ body[data-view="dashboard"] .content::before { content: ""; position: absolute; 
 .market-tape-window .dashboard-skeleton i { display: none; }
 .seat-dialog.account-dialog { width: min(420px, calc(100% - 24px)); }
 .content-dialog { width: min(900px, calc(100% - 24px)); }
-.content-dialog-body { max-height: min(72vh, 680px); overflow-y: auto; padding: 18px 20px 22px; }
-.content-article { min-height: 180px; color: #4a5b73; font-size: 13px; line-height: 1.9; white-space: pre-wrap; overflow-wrap: anywhere; }
+.content-dialog-body { max-height: min(72vh, 680px); overflow-y: auto; padding: 18px 20px 22px; background: #f8faff; }
+.content-article { min-height: 180px; padding: 20px 22px; color: #3e4d64; font-size: 14px; line-height: 1.9; overflow-wrap: anywhere; background: #fff; border: 1px solid #e8edf5; border-radius: 9px; }
+.content-article p { margin: 0 0 14px; }
+.content-article p:last-child { margin-bottom: 0; }
+.content-article p:first-child { color: #263952; font-weight: 600; }
+.content-article .article-empty { color: var(--muted); font-weight: 400; }
 .content-ai-actions { display: flex; align-items: center; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
 .content-ai-status { color: var(--muted); font-size: 11px; }
 .feed-more { padding: 15px; color: var(--primary); text-align: center; font-size: 11px; background: #f8faff; }

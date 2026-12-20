@@ -122,7 +122,7 @@ function dashboardHits(items) {
 }
 
 const watchColumnDefs = {
-  purple: '紫紫红', gs: 'GS策略', dark_pool: '暗盘资金', research: '机构研究度',
+  purple: '紫紫红', gs: 'BS策略', dark_pool: '暗盘主力资金', research: '机构研究度',
   main_buy: '主力三买', valuation: '估值', swing: '波段牛熊',
 };
 
@@ -136,7 +136,7 @@ function watchReading(item, key) {
   switch (key) {
     case 'purple': return value.lights.map((v, i) => v == null ? '—' : v ? ['紫', '紫', '红'][i] : '灰').join('') +
       (Number.isFinite(value.momentum) ? ' ' + fmt(value.momentum) : '');
-    case 'gs': return value ? 'G区间' : 'S区间';
+    case 'gs': return value ? 'B区间' : 'S区间';
     case 'dark_pool': return (value > 0 ? '流入 ' : value < 0 ? '流出 ' : '净额 ') +
       (Math.abs(value) >= 1e8 ? fmt(Math.abs(value) / 1e8) + '亿' : fmt(Math.abs(value) / 1e4) + '万');
     case 'research': return value >= 6 ? '大牛' : value >= 3 ? '强势' : '弱势';
@@ -931,7 +931,7 @@ async function watchlist() {
   state.watchSort = null;
   state.exportRows = orderWatchRows(data.items);
   watchAccess(data);
-  return pageHead('MY WATCHLIST', '我的自选', '使用公开日 K 本地计算。暗盘资金与机构研究度为量价估算，估值反映价格相对成本线的位置。', '<button class="btn primary" data-action="add-stock">＋ 添加股票</button>') + `<section class="panel"><div class="panel-head"><div><h2>自选分组 · 默认</h2><p>点表头排序，再点切换顺序，第三次恢复。用 ↑ ↓ 调整自选顺序。</p></div><div class="head-actions"><button class="btn" data-action="watch-columns">添加 / 设置表头</button><button class="btn" data-action="export">导出自选</button></div></div>${watchChooser()}${watchSearch()}<div data-watch-notice>${notice(data.indicator_error)}</div><div id="watchResults">${data.items.length ? watchTable(state.exportRows) : '<div class="empty">还没有自选股票，点击右上角添加一只</div>'}</div></section>`;
+  return pageHead('MY WATCHLIST', '我的自选', '使用公开日 K 本地计算。暗盘主力资金与机构研究度为量价估算，估值反映价格相对成本线的位置。', '<button class="btn primary" data-action="add-stock">＋ 添加股票</button>') + `<section class="panel"><div class="panel-head"><div><h2>自选分组 · 默认</h2><p>点表头排序，再点切换顺序，第三次恢复。用 ↑ ↓ 调整自选顺序。</p></div><div class="head-actions"><button class="btn" data-action="watch-columns">添加 / 设置表头</button><button class="btn" data-action="export">导出自选</button></div></div>${watchChooser()}${watchSearch()}<div data-watch-notice>${notice(data.indicator_error)}</div><div id="watchResults">${data.items.length ? watchTable(state.exportRows) : '<div class="empty">还没有自选股票，点击右上角添加一只</div>'}</div></section>`;
 }
 
 async function detail(code) {
@@ -944,6 +944,16 @@ async function detail(code) {
 function askAI(path, payload) {
   return api(path, {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Panel-Request': '1'},
     body: JSON.stringify(payload), redirect: 'error'});
+}
+
+function articleMarkup(value) {
+  const text = String(value ?? '').replace(/\r/g, '').trim();
+  if (!text) return '';
+  const blocks = text.split(/\n{2,}/).flatMap(block => {
+    const line = block.replace(/\n+/g, ' ').replace(/\s+/g, ' ').trim();
+    return line.split(/(?<=[。！？；])\s*/).filter(Boolean);
+  });
+  return blocks.map(block => '<p>' + esc(block) + '</p>').join('');
 }
 
 function avatarText(name) {
@@ -1337,7 +1347,7 @@ async function openContentDetail(button) {
   try {
     const data = await api(detailPath);
     if (!dialog.open) return;
-    body.textContent = data.content || '暂无正文';
+    body.innerHTML = articleMarkup(data.content) || '<p class="article-empty">暂无正文</p>';
     aiButton.onclick = async () => {
       aiButton.disabled = true;
       status.innerHTML = loadingLabel('正在解读…');

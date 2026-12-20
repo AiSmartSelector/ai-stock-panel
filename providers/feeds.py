@@ -80,8 +80,8 @@ def public_article(url):
     for selector in ("article", ".article", ".article-content", ".main-content", "#artibody"):
         node = soup.select_one(selector)
         if node and node.get_text(" ", strip=True):
-            return node.get_text(" ", strip=True)[:20000]
-    return soup.get_text(" ", strip=True)[:20000]
+            return node.get_text("\n", strip=True)[:20000]
+    return soup.get_text("\n", strip=True)[:20000]
 
 
 def _lhb():
